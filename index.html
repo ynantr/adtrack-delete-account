@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AdTrack - AdMob Earnings | Delete Data & Revoke Access</title>
+<style>
+  :root {
+    --green: #34a853;
+    --yellow: #fbbc05;
+    --orange: #ff6a00;
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--green), var(--yellow), var(--orange));
+    padding: 48px 16px 64px;
+    text-align: center;
+    color: #fff;
+  }
+  .hero img {
+    width: 88px;
+    height: 88px;
+    border-radius: 22px;
+    background: #fff;
+    padding: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  }
+  .hero h1 {
+    margin: 18px 0 6px;
+    font-size: 26px;
+  }
+  .hero p.tagline {
+    margin: 0;
+    font-size: 15px;
+    opacity: 0.95;
+  }
+  .store-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    transition: transform 0.15s ease;
+  }
+  .store-btn:hover {
+    transform: translateY(-2px);
+  }
+  .store-btn svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  /* Content */
+  .container {
+    max-width: 680px;
+    margin: -32px auto 0;
+    padding: 0 16px 64px;
+    position: relative;
+  }
+  .section-title {
+    text-align: center;
+    margin: 40px 0 20px;
+  }
+  .section-title h2 {
+    font-size: 19px;
+    margin: 0 0 4px;
+  }
+  .section-title p {
+    color: var(--muted);
+    font-size: 13.5px;
+    margin: 0;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+  }
+  .card p {
+    margin: 0 0 16px;
+  }
+  .card p:last-child {
+    margin-bottom: 0;
+  }
+  ol {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  ol li {
+    margin-bottom: 14px;
+  }
+  ol li:last-child {
+    margin-bottom: 0;
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    background: linear-gradient(135deg, var(--green), var(--orange));
+    color: #fff;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  a.link-btn {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 10px 18px;
+    background: var(--green);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  a.link-btn:hover {
+    filter: brightness(0.95);
+  }
+  .badge {
+    display: inline-block;
+    background: #eef7ee;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  /* Promo card */
+  .promo {
+    background: linear-gradient(135deg, #111827, #1f2937);
+    color: #fff;
+    text-align: center;
+    padding: 32px 24px;
+  }
+  .promo h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+  }
+  .promo p {
+    color: #d1d5db;
+    font-size: 13.5px;
+    margin: 0 0 20px;
+  }
+  .promo .store-btn {
+    box-shadow: none;
+    background: #fff;
+    color: #111827;
+  }
+
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+  }
+  .footer a {
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <img src="logo.png" alt="AdTrack Logo">
+    <h1>AdTrack - AdMob Earnings</h1>
+    <p class="tagline">Track your AdMob revenue, right from your pocket.</p>
+    <a class="store-btn" href="https://play.google.com/store/apps/dev?id=5914198599274504156&hl=en" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5V3.5C3 2.91 3.34 2.39 3.84 2.15L13.69 12L3.84 21.85C3.34 21.6 3 21.09 3 20.5ZM16.81 15.12L6.05 21.34L14.54 12.85L16.81 15.12ZM20.16 10.81C20.5 11.08 20.75 11.5 20.75 12C20.75 12.5 20.53 12.9 20.18 13.18L17.89 14.5L15.39 12L17.89 9.5L20.16 10.81ZM6.05 2.66L16.81 8.88L14.54 11.15L6.05 2.66Z"/></svg>
+      Get more apps by this developer
+    </a>
+  </div>
+
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Delete Data / Revoke Access</h2>
+      <p>How to disconnect your Google account from AdTrack</p>
+    </div>
+
+    <div class="card">
+      <span class="badge">Read-only access</span>
+      <p>
+        AdTrack uses <strong>Sign in with Google</strong> with <strong>read-only</strong> permissions
+        to fetch your AdMob earnings data. We do not store your personal data or AdMob data on our
+        servers — everything is fetched directly from Google's API and shown only inside the app.
+      </p>
+      <p>
+        Because nothing is stored externally, deleting your data simply means revoking the app's
+        access to your Google account. Follow the steps below to do that anytime.
+      </p>
+    </div>
+
+    <div class="card">
+      <ol>
+        <li>
+          <span class="step-num">1</span>Go to your Google Account permissions page:<br>
+          <a class="link-btn" href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">
+            Open Google Account Permissions
+          </a>
+        </li>
+        <li>
+          <span class="step-num">2</span>Find <strong>AdTrack - AdMob Earnings</strong> in the list of apps with account access.
+        </li>
+        <li>
+          <span class="step-num">3</span>Click <strong>Remove Access</strong> to revoke the app's permission and disconnect your account.
+        </li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <p>
+        Once access is removed, AdTrack will no longer be able to read your AdMob data, and any
+        session data cached locally on your device will be cleared the next time you open the app.
+      </p>
+      <p>
+        Have a question? Reach us anytime via the <strong>Send Feedback</strong> option inside the app.
+      </p>
+    </div>
+
+    <div class="card promo">
+      <h3>Explore more apps</h3>
+      <p>Check out other apps from this developer — drums, music simulators, puzzle games, and more.</p>
+      <a class="store-btn" href="https://play.google.com/store/apps/dev?id=5914198599274504156&hl=en" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5V3.5C3 2.91 3.34 2.39 3.84 2.15L13.69 12L3.84 21.85C3.34 21.6 3 21.09 3 20.5ZM16.81 15.12L6.05 21.34L14.54 12.85L16.81 15.12ZM20.16 10.81C20.5 11.08 20.75 11.5 20.75 12C20.75 12.5 20.53 12.9 20.18 13.18L17.89 14.5L15.39 12L17.89 9.5L20.16 10.81ZM6.05 2.66L16.81 8.88L14.54 11.15L6.05 2.66Z"/></svg>
+        View on Google Play
+      </a>
+    </div>
+
+    <div class="footer">
+      &copy; AdTrack - AdMob Earnings
+    </div>
+
+  </div>
+
+</body>
+</html>
